@@ -1,0 +1,33 @@
+name: Weekly Security Audit
+
+on:
+  schedule:
+    # Run every Monday at 14:00 UTC
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Security audit (critical)
+        run: npm run audit
+
+      - name: Security audit (high - warning only)
+        continue-on-error: true
+        run: |
+          if ! npm run audit:high; then
+            echo "::warning::High-severity npm vulnerabilities detected. Review the audit output above."
+            exit 1
+          fi

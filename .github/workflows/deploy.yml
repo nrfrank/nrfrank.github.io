@@ -26,6 +26,15 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Security audit (critical)
+        run: npm run audit
+      - name: Security audit (high - warning only)
+        continue-on-error: true
+        run: |
+          if ! npm run audit:high; then
+            echo "::warning::High-severity npm vulnerabilities detected. Review the audit output above."
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: 'dist'

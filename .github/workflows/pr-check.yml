@@ -20,8 +20,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run linting and formatting checks
-        run: npm run check
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Run linter
+        run: npm run lint:check
 
       - name: Run tests
         run: npm test
@@ -42,3 +45,14 @@ jobs:
           echo "✅ Build successful: dist directory and index.html found"
           echo "📊 Build output:"
           ls -la dist/
+
+      - name: Security audit (critical)
+        run: npm run audit
+
+      - name: Security audit (high - warning only)
+        continue-on-error: true
+        run: |
+          if ! npm run audit:high; then
+            echo "::warning::High-severity npm vulnerabilities detected. Review the audit output above."
+            exit 1
+          fi

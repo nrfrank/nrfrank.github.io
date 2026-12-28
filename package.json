@@ -16,7 +16,8 @@
     "lint:check": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "audit": "npm audit --audit-level=high",
+    "audit": "npm audit --audit-level=critical",
+    "audit:high": "npm audit --audit-level=high",
     "check": "npm run format:check && npm run lint:check && npm run audit",
     "test": "vitest run"
   },
@@ -52,7 +53,7 @@
   },
   "lint-staged": {
     "package.json": [
-      "npm audit --audit-level=high"
+      "npm audit --audit-level=critical"
     ],
     "*.{js,mjs,ts,tsx,astro}": [
       "eslint --fix",

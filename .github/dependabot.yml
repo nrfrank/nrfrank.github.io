@@ -35,6 +35,8 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: '@typescript-eslint/*'
         update-types: ['version-update:semver-major']
+      - dependency-name: 'eslint-plugin-*'
+        update-types: ['version-update:semver-major']
 
   # 2. GitHub Actions CI Workflows
   - package-ecosystem: 'github-actions'

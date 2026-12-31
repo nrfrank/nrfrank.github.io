@@ -19,3 +19,4 @@ jobs:
         uses: github/combine-prs@v5.2.0 # where X.X.X is the latest version
         with:
           labels: combined-pr # Optional: add a label to the combined PR
+          create_from_scratch: true
